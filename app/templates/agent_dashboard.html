@@ -1,0 +1,397 @@
+```html
+{% extends "base.html" %}
+
+{% block title %}Agent Dashboard | ResolveAI{% endblock %}
+
+{% block content %}
+
+<!-- Dashboard Header -->
+<div class="dashboard-header mb-4">
+
+    <div>
+        <span class="dashboard-eyebrow">AGENT WORKSPACE</span>
+
+        <h1 class="dashboard-title mt-2">
+            Agent Dashboard
+        </h1>
+
+        <p class="dashboard-subtitle mb-0">
+            Monitor team support requests and manage ticket resolution.
+        </p>
+    </div>
+
+    <a href="{{ url_for('tickets.agent_tickets') }}"
+       class="btn btn-primary dashboard-main-btn">
+        <i class="bi bi-inbox me-2"></i>
+        View Tickets
+    </a>
+
+</div>
+
+
+<!-- Statistics Cards -->
+<div class="row g-3 mb-4">
+
+    <div class="col-xl-3 col-md-6">
+        <div class="stat-card stat-card-dark">
+
+            <div class="stat-card-top">
+                <div class="stat-icon">
+                    <i class="bi bi-ticket-perforated"></i>
+                </div>
+                <span class="stat-label">TOTAL TICKETS</span>
+            </div>
+
+            <div class="stat-value">{{ total_tickets }}</div>
+
+            <div class="stat-description">
+                Assigned to your team
+            </div>
+
+        </div>
+    </div>
+
+
+    <div class="col-xl-3 col-md-6">
+        <div class="stat-card">
+
+            <div class="stat-card-top">
+                <div class="stat-icon stat-icon-primary">
+                    <i class="bi bi-clock-history"></i>
+                </div>
+                <span class="stat-label">OPEN TICKETS</span>
+            </div>
+
+            <div class="stat-value">{{ open_tickets }}</div>
+
+            <div class="stat-description">
+                Awaiting support
+            </div>
+
+            <div class="stat-indicator indicator-primary"></div>
+
+        </div>
+    </div>
+
+
+    <div class="col-xl-3 col-md-6">
+        <div class="stat-card">
+
+            <div class="stat-card-top">
+                <div class="stat-icon stat-icon-secondary">
+                    <i class="bi bi-arrow-repeat"></i>
+                </div>
+                <span class="stat-label">IN PROGRESS</span>
+            </div>
+
+            <div class="stat-value">{{ in_progress_tickets }}</div>
+
+            <div class="stat-description">
+                Currently being handled
+            </div>
+
+            <div class="stat-indicator indicator-secondary"></div>
+
+        </div>
+    </div>
+
+
+    <div class="col-xl-3 col-md-6">
+        <div class="stat-card stat-card-accent">
+
+            <div class="stat-card-top">
+                <div class="stat-icon">
+                    <i class="bi bi-check2-circle"></i>
+                </div>
+                <span class="stat-label">RESOLVED</span>
+            </div>
+
+            <div class="stat-value">{{ resolved_tickets }}</div>
+
+            <div class="stat-description">
+                Successfully resolved
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+
+<!-- Quick Actions -->
+<div class="section-heading mb-3">
+
+    <div>
+        <h2>Quick Actions</h2>
+        <p>Manage your team's support requests.</p>
+    </div>
+
+</div>
+
+
+<div class="row g-3 mb-4">
+
+    <div class="col-lg-6">
+        <div class="action-card">
+
+            <div class="action-icon action-icon-primary">
+                <i class="bi bi-inbox"></i>
+            </div>
+
+            <div class="action-content">
+                <h3>Assigned Tickets</h3>
+
+                <p>
+                    Review and manage support tickets assigned to your team.
+                </p>
+
+                <a href="{{ url_for('tickets.agent_tickets') }}"
+                   class="action-link">
+                    View Assigned Tickets
+                    <i class="bi bi-arrow-right"></i>
+                </a>
+            </div>
+
+        </div>
+    </div>
+
+
+    <div class="col-lg-6">
+        <div class="action-card">
+
+            <div class="action-icon action-icon-accent">
+                <i class="bi bi-clipboard-check"></i>
+            </div>
+
+            <div class="action-content">
+                <h3>Ticket Resolution</h3>
+
+                <p>
+                    Track ticket progress and update support request statuses.
+                </p>
+
+                <a href="{{ url_for('tickets.agent_tickets') }}"
+                   class="action-link">
+                    Manage Tickets
+                    <i class="bi bi-arrow-right"></i>
+                </a>
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+
+<!-- Ticket Analytics -->
+<div class="section-heading mb-3">
+
+    <div>
+        <h2>Ticket Analytics</h2>
+        <p>Understand your team's ticket distribution.</p>
+    </div>
+
+    <span class="analytics-badge">
+        <i class="bi bi-bar-chart-line me-1"></i>
+        Overview
+    </span>
+
+</div>
+
+
+<div class="row g-3">
+
+    <div class="col-lg-6">
+        <div class="analytics-card">
+
+            <div class="analytics-card-header">
+                <div>
+                    <h3>Tickets by Category</h3>
+                    <p>Distribution across support categories</p>
+                </div>
+
+                <div class="chart-icon">
+                    <i class="bi bi-pie-chart"></i>
+                </div>
+            </div>
+
+            <div class="chart-container">
+                <canvas id="categoryChart"></canvas>
+            </div>
+
+        </div>
+    </div>
+
+
+    <div class="col-lg-6">
+        <div class="analytics-card">
+
+            <div class="analytics-card-header">
+                <div>
+                    <h3>Tickets by Priority</h3>
+                    <p>Distribution of ticket urgency levels</p>
+                </div>
+
+                <div class="chart-icon">
+                    <i class="bi bi-bar-chart"></i>
+                </div>
+            </div>
+
+            <div class="chart-container">
+                <canvas id="priorityChart"></canvas>
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}
+
+
+<!-- Chart.js -->
+{% block scripts %}
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const brandColors = [
+        "#57707A",
+        "#7E919F",
+        "#979DAB",
+        "#C5BAC4",
+        "#191D23"
+    ];
+
+    // Category Chart
+    const categoryLabels = {{ category_labels | tojson }};
+    const categoryCounts = {{ category_counts | tojson }};
+
+    const categoryCanvas = document.getElementById("categoryChart");
+
+    if (categoryCanvas) {
+        new Chart(categoryCanvas, {
+
+            type: "doughnut",
+
+            data: {
+                labels: categoryLabels,
+
+                datasets: [{
+                    data: categoryCounts,
+                    backgroundColor: brandColors.slice(
+                        0, categoryLabels.length
+                    ),
+                    borderColor: "#F8F7F7",
+                    borderWidth: 4,
+                    hoverOffset: 8
+                }]
+            },
+
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                cutout: "68%",
+
+                plugins: {
+                    legend: {
+                        position: "bottom",
+
+                        labels: {
+                            usePointStyle: true,
+                            pointStyle: "circle",
+                            padding: 22,
+
+                            font: {
+                                family: "Inter",
+                                size: 12,
+                                weight: "500"
+                            },
+
+                            color: "#191D23"
+                        }
+                    },
+
+                    tooltip: {
+                        backgroundColor: "#191D23",
+                        padding: 12,
+                        cornerRadius: 8
+                    }
+                }
+            }
+        });
+    }
+
+
+    // Priority Chart
+    const priorityLabels = {{ priority_labels | tojson }};
+    const priorityCounts = {{ priority_counts | tojson }};
+
+    const priorityCanvas = document.getElementById("priorityChart");
+
+    if (priorityCanvas) {
+        new Chart(priorityCanvas, {
+
+            type: "doughnut",
+
+            data: {
+                labels: priorityLabels,
+
+                datasets: [{
+                    data: priorityCounts,
+
+                    backgroundColor: [
+                        "#57707A",
+                        "#C5BAC4",
+                        "#7E919F"
+                    ],
+
+                    borderColor: "#F8F7F7",
+                    borderWidth: 4,
+                    hoverOffset: 8
+                }]
+            },
+
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                cutout: "68%",
+
+                plugins: {
+                    legend: {
+                        position: "bottom",
+
+                        labels: {
+                            usePointStyle: true,
+                            pointStyle: "circle",
+                            padding: 22,
+
+                            font: {
+                                family: "Inter",
+                                size: 12,
+                                weight: "500"
+                            },
+
+                            color: "#191D23"
+                        }
+                    },
+
+                    tooltip: {
+                        backgroundColor: "#191D23",
+                        padding: 12,
+                        cornerRadius: 8
+                    }
+                }
+            }
+        });
+    }
+
+});
+
+</script>
+
+{% endblock %}
+```

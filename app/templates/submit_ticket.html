@@ -1,0 +1,188 @@
+```html
+{% extends "base.html" %}
+
+{% block title %}Submit Ticket | ResolveAI{% endblock %}
+
+{% block content %}
+
+<!-- Page Header -->
+<div class="dashboard-header mb-4">
+
+    <div>
+        <span class="dashboard-eyebrow">USER WORKSPACE / NEW REQUEST</span>
+
+        <h1 class="dashboard-title mt-2">
+            Submit a Ticket
+        </h1>
+
+        <p class="dashboard-subtitle mb-0">
+            Describe your IT issue and let ResolveAI help route your request.
+        </p>
+    </div>
+
+</div>
+
+
+<!-- Submission Layout -->
+<div class="row g-4">
+
+    <!-- Ticket Form -->
+    <div class="col-lg-8">
+
+        <div class="ticket-form-card">
+
+            <div class="ticket-form-header">
+                <div class="ticket-form-icon">
+                    <i class="bi bi-ticket-perforated"></i>
+                </div>
+
+                <div>
+                    <h3>Ticket Information</h3>
+                    <p>Provide details about the issue you are experiencing.</p>
+                </div>
+            </div>
+
+
+            <form method="POST">
+
+                <div class="ticket-field">
+
+                    <label for="title">Ticket Title</label>
+
+                    <input
+                        type="text"
+                        id="title"
+                        name="title"
+                        maxlength="200"
+                        placeholder="e.g. Unable to connect to Wi-Fi"
+                        required>
+
+                    <small>
+                        Provide a short summary of your IT issue.
+                    </small>
+
+                </div>
+
+
+                <div class="ticket-field">
+
+                    <label for="description">Issue Description</label>
+
+                    <textarea
+                        id="description"
+                        name="description"
+                        rows="7"
+                        placeholder="Describe your IT issue in detail..."
+                        required></textarea>
+
+                    <small>
+                        Include relevant details such as error messages
+                        and what you were trying to do.
+                    </small>
+
+                </div>
+
+
+                <div class="ticket-form-actions">
+
+                    <button type="submit" class="login-submit-btn">
+                        <i class="bi bi-send"></i>
+                        Submit Ticket
+                    </button>
+
+                    <a href="{{ url_for('dashboard.user_dashboard') }}"
+                       class="ticket-cancel-btn">
+                        Cancel
+                    </a>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+    <!-- AI Processing Information -->
+    <div class="col-lg-4">
+
+        <div class="ticket-ai-card">
+
+            <div class="ticket-ai-icon">
+                <i class="bi bi-stars"></i>
+            </div>
+
+            <span class="ticket-ai-eyebrow">SMART TICKET PROCESSING</span>
+
+            <h3>AI-Powered Assistance</h3>
+
+            <p>
+                Once you submit your ticket, ResolveAI automatically
+                processes your request.
+            </p>
+
+
+            <div class="ticket-ai-feature">
+                <div class="ticket-ai-feature-icon">
+                    <i class="bi bi-tags"></i>
+                </div>
+
+                <div>
+                    <h4>Automatic Classification</h4>
+                    <p>Identifies the category of your IT issue.</p>
+                </div>
+            </div>
+
+
+            <div class="ticket-ai-feature">
+                <div class="ticket-ai-feature-icon">
+                    <i class="bi bi-flag"></i>
+                </div>
+
+                <div>
+                    <h4>Priority Prediction</h4>
+                    <p>Estimates the urgency of your request.</p>
+                </div>
+            </div>
+
+
+            <div class="ticket-ai-feature">
+                <div class="ticket-ai-feature-icon">
+                    <i class="bi bi-diagram-3"></i>
+                </div>
+
+                <div>
+                    <h4>Automatic Assignment</h4>
+                    <p>Routes your ticket to the relevant support team.</p>
+                </div>
+            </div>
+
+
+            <div class="ticket-ai-feature">
+                <div class="ticket-ai-feature-icon">
+                    <i class="bi bi-search"></i>
+                </div>
+
+                <div>
+                    <h4>Similar Ticket Recommendations</h4>
+                    <p>Finds related previously resolved support tickets.</p>
+                </div>
+            </div>
+
+
+            <div class="ticket-ai-note">
+                <i class="bi bi-info-circle"></i>
+                <span>
+                    Please provide accurate information to help improve
+                    ticket classification.
+                </span>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

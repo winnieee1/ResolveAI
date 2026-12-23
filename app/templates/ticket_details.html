@@ -1,0 +1,184 @@
+```html
+{% extends "base.html" %}
+
+{% block title %}Ticket Details | ResolveAI{% endblock %}
+
+{% block content %}
+
+<!-- Page Header -->
+<div class="dashboard-header mb-4">
+
+    <div>
+        <span class="dashboard-eyebrow">AGENT WORKSPACE / TICKET DETAILS</span>
+
+        <h1 class="dashboard-title mt-2">
+            Ticket #{{ ticket.id }}
+        </h1>
+
+        <p class="dashboard-subtitle mb-0">
+            Review ticket information and manage its current status.
+        </p>
+    </div>
+
+    <a href="{{ url_for('tickets.agent_tickets') }}"
+       class="ticket-back-btn">
+        <i class="bi bi-arrow-left"></i>
+        Back to Tickets
+    </a>
+
+</div>
+
+
+<div class="ticket-details-layout">
+
+    <!-- Ticket Information -->
+    <div class="ticket-details-main">
+
+        <div class="ticket-details-card">
+
+            <div class="ticket-details-heading">
+
+                <div>
+                    <span class="ticket-section-label">TICKET INFORMATION</span>
+                    <h3>{{ ticket.title }}</h3>
+                </div>
+
+                {% if ticket.status == "Open" %}
+                    <span class="ticket-status status-open">Open</span>
+                {% elif ticket.status == "In Progress" %}
+                    <span class="ticket-status status-progress">In Progress</span>
+                {% else %}
+                    <span class="ticket-status status-resolved">Resolved</span>
+                {% endif %}
+
+            </div>
+
+
+            <div class="ticket-details-content">
+
+                <div class="ticket-description-section">
+
+                    <h5>
+                        <i class="bi bi-card-text"></i>
+                        Description
+                    </h5>
+
+                    <div class="ticket-description">
+                        {{ ticket.description }}
+                    </div>
+
+                </div>
+
+
+                <div class="ticket-information-grid">
+
+                    <div class="ticket-information-item">
+                        <span>Ticket ID</span>
+                        <strong>#{{ ticket.id }}</strong>
+                    </div>
+
+                    <div class="ticket-information-item">
+                        <span>Category</span>
+                        <strong>
+                            {{ ticket.category or 'Unclassified' }}
+                        </strong>
+                    </div>
+
+                    <div class="ticket-information-item">
+                        <span>Priority</span>
+
+                        {% if ticket.priority == "High" %}
+                            <strong class="detail-priority priority-text-high">
+                                High
+                            </strong>
+                        {% elif ticket.priority == "Medium" %}
+                            <strong class="detail-priority priority-text-medium">
+                                Medium
+                            </strong>
+                        {% elif ticket.priority == "Low" %}
+                            <strong class="detail-priority priority-text-low">
+                                Low
+                            </strong>
+                        {% else %}
+                            <strong>Not Set</strong>
+                        {% endif %}
+
+                    </div>
+
+                    <div class="ticket-information-item">
+                        <span>Created At</span>
+                        <strong>
+                            {{ ticket.created_at.strftime('%d %b %Y, %H:%M') if ticket.created_at else '-' }}
+                        </strong>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- Status Management -->
+    <div class="ticket-details-sidebar">
+
+        <div class="ticket-update-card">
+
+            <div class="ticket-update-icon">
+                <i class="bi bi-clipboard-check"></i>
+            </div>
+
+            <span class="ticket-section-label">TICKET MANAGEMENT</span>
+
+            <h3>Update Status</h3>
+
+            <p>
+                Change the current ticket status to reflect its progress.
+            </p>
+
+
+            <form method="POST">
+
+                <label for="status" class="ticket-form-label">
+                    Current Status
+                </label>
+
+                <select name="status"
+                        id="status"
+                        class="form-select ticket-status-select"
+                        required>
+
+                    <option value="Open"
+                        {% if ticket.status == "Open" %}selected{% endif %}>
+                        Open
+                    </option>
+
+                    <option value="In Progress"
+                        {% if ticket.status == "In Progress" %}selected{% endif %}>
+                        In Progress
+                    </option>
+
+                    <option value="Resolved"
+                        {% if ticket.status == "Resolved" %}selected{% endif %}>
+                        Resolved
+                    </option>
+
+                </select>
+
+
+                <button type="submit" class="ticket-update-btn">
+                    <i class="bi bi-check2-circle"></i>
+                    Update Ticket Status
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,198 @@
+```html
+{% extends "base.html" %}
+
+{% block title %}AI Recommendations | ResolveAI{% endblock %}
+
+{% block content %}
+
+<!-- Page Header -->
+<div class="dashboard-header mb-4">
+
+    <div>
+        <span class="dashboard-eyebrow">RESOLVEAI / AI-POWERED SUPPORT</span>
+
+        <h1 class="dashboard-title mt-2">
+            Ticket Submitted
+        </h1>
+
+        <p class="dashboard-subtitle mb-0">
+            Your support request has been successfully created.
+        </p>
+    </div>
+
+    <div class="submission-success-badge">
+        <i class="bi bi-check-circle-fill"></i>
+        Successfully Submitted
+    </div>
+
+</div>
+
+
+<!-- Success Banner -->
+<div class="submission-success-card">
+
+    <div class="submission-success-icon">
+        <i class="bi bi-check-lg"></i>
+    </div>
+
+    <div>
+        <h3>Your ticket is now in the system.</h3>
+        <p>
+            ResolveAI has processed your request and searched for
+            similar resolved support tickets.
+        </p>
+    </div>
+
+</div>
+
+
+<!-- Recommendations Section -->
+<div class="recommendation-section">
+
+    <div class="recommendation-heading">
+
+        <div>
+            <span class="dashboard-eyebrow">INTELLIGENT TICKET MATCHING</span>
+
+            <h2>Similar Resolved Tickets</h2>
+
+            <p>
+                Explore previously resolved tickets that may help
+                you find a solution to your issue.
+            </p>
+        </div>
+
+        <div class="recommendation-ai-label">
+            <i class="bi bi-stars"></i>
+            AI Recommendations
+        </div>
+
+    </div>
+
+
+    {% if recommendations %}
+
+        <div class="recommendation-grid">
+
+            {% for result in recommendations %}
+
+                {% set ticket = result.ticket %}
+
+                <div class="recommendation-card">
+
+                    <div class="recommendation-card-top">
+
+                        <span class="recommendation-ticket-id">
+                            TICKET #{{ ticket.id }}
+                        </span>
+
+                        <span class="recommendation-status">
+                            <i class="bi bi-check-circle-fill"></i>
+                            {{ ticket.status }}
+                        </span>
+
+                    </div>
+
+
+                    <div class="recommendation-card-body">
+
+                        <h3>{{ ticket.title }}</h3>
+
+                        <div class="recommendation-category">
+                            <i class="bi bi-folder2"></i>
+                            {{ ticket.category or 'Unclassified' }}
+                        </div>
+
+
+                        <div class="similarity-section">
+
+                            <div class="similarity-label">
+                                <span>Text Similarity</span>
+
+                                <strong>
+                                    {{ result.similarity }}%
+                                </strong>
+                            </div>
+
+                            <div class="similarity-track">
+
+                                <div class="similarity-progress"
+                                     style="width: {{ result.similarity }}%;">
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="recommendation-card-footer">
+
+                        <i class="bi bi-lightbulb"></i>
+
+                        <span>
+                            Previously resolved ticket
+                        </span>
+
+                    </div>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+
+        <p class="recommendation-note">
+            <i class="bi bi-info-circle"></i>
+            Similarity scores indicate textual similarity between
+            ticket descriptions. They do not represent the probability
+            that a suggested solution will resolve your issue.
+        </p>
+
+
+    {% else %}
+
+        <div class="recommendation-empty-state">
+
+            <div class="recommendation-empty-icon">
+                <i class="bi bi-search"></i>
+            </div>
+
+            <h3>No Similar Tickets Found</h3>
+
+            <p>
+                There are currently no similar resolved tickets available.
+                Your support request has still been submitted successfully.
+            </p>
+
+        </div>
+
+    {% endif %}
+
+</div>
+
+
+<!-- Navigation Actions -->
+<div class="recommendation-actions">
+
+    <a href="{{ url_for('tickets.my_tickets') }}"
+       class="recommendation-primary-btn">
+
+        <i class="bi bi-ticket-detailed"></i>
+        View My Tickets
+
+    </a>
+
+    <a href="{{ url_for('tickets.submit_ticket') }}"
+       class="recommendation-secondary-btn">
+
+        <i class="bi bi-plus-circle"></i>
+        Submit Another Ticket
+
+    </a>
+
+</div>
+
+{% endblock %}

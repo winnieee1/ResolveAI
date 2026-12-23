@@ -1,0 +1,41 @@
+description,category
+The wireless network is unavailable,Network
+My WiFi keeps disconnecting from the internet,Network
+The router cannot establish an internet connection,Network
+The office network is experiencing connection problems,Network
+I cannot access the internet through WiFi,Network
+The VPN connection keeps failing,Network
+Network access is extremely slow today,Network
+The Ethernet connection is not detected,Network
+Several computers cannot connect to the office network,Network
+The internet connection drops whenever I use WiFi,Network
+My laptop keyboard keys are damaged,Hardware
+The external monitor is not detected,Hardware
+My computer battery drains very quickly,Hardware
+The printer produces blank pages,Hardware
+My mouse cursor is not moving,Hardware
+The laptop power adapter is not charging,Hardware
+My computer makes unusual noises,Hardware
+The webcam is not detected by my computer,Hardware
+The laptop touchpad is not responding,Hardware
+My computer screen is physically damaged,Hardware
+The web application crashes after opening,Software
+I receive an error when launching the program,Software
+The application installation keeps failing,Software
+My computer software is not responding,Software
+The system update cannot be completed,Software
+The PDF application crashes frequently,Software
+The program freezes when saving a file,Software
+I cannot uninstall the application,Software
+The application displays incorrect information,Software
+The software takes too long to load,Software
+My account login keeps getting rejected,Account
+I cannot reset my company account password,Account
+My user account is temporarily locked,Account
+I need to update my account details,Account
+The authentication code is not accepted,Account
+My account verification email never arrived,Account
+I cannot change my account password,Account
+My employee account has been disabled,Account
+I forgot my username and cannot sign in,Account
+I am unable to authenticate my user account,Account

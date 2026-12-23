@@ -1,0 +1,106 @@
+{% extends "base.html" %}
+
+{% block title %}Login | ResolveAI{% endblock %}
+
+{% block auth_content %}
+
+<div class="login-page">
+
+    <div class="login-brand-panel">
+
+        <a href="{{ url_for('home') }}" class="login-brand">
+            <div class="login-brand-icon">
+                <i class="bi bi-headset"></i>
+            </div>
+            <span>Resolve<span>AI</span></span>
+        </a>
+
+        <div class="login-brand-content">
+            <span class="login-eyebrow">SMARTER IT SUPPORT</span>
+
+            <h1>IT Support,<br>Made Simpler.</h1>
+
+            <p>
+                Manage support requests, automate ticket
+                classification, and resolve IT issues more efficiently.
+            </p>
+        </div>
+
+        <div class="login-brand-footer">
+            AI-POWERED TICKET MANAGEMENT
+        </div>
+
+    </div>
+
+
+    <div class="login-form-panel">
+
+        <div class="login-form-wrapper">
+
+            <span class="login-form-eyebrow">WELCOME BACK</span>
+
+            <h2>Sign in to ResolveAI</h2>
+
+            <p class="login-description">
+                Enter your account details to continue.
+            </p>
+
+            <form method="POST">
+
+                <div class="login-form-group">
+
+                    <label for="username">Username</label>
+
+                    <div class="login-input-wrapper">
+                        <i class="bi bi-person"></i>
+
+                        <input
+                            type="text"
+                            id="username"
+                            name="username"
+                            placeholder="Enter your username"
+                            autocomplete="username"
+                            required>
+                    </div>
+
+                </div>
+
+
+                <div class="login-form-group">
+
+                    <label for="password">Password</label>
+
+                    <div class="login-input-wrapper">
+                        <i class="bi bi-lock"></i>
+
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            placeholder="Enter your password"
+                            autocomplete="current-password"
+                            required>
+                    </div>
+
+                </div>
+
+
+                <button type="submit" class="login-submit-btn">
+                    Sign In
+                    <i class="bi bi-arrow-right"></i>
+                </button>
+
+            </form>
+
+            <div class="login-register">
+                Don't have an account?
+                <a href="{{ url_for('auth.register') }}">Create an account</a>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

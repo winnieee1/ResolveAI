@@ -1,0 +1,191 @@
+```html
+{% extends "base.html" %}
+
+{% block title %}Team Tickets | ResolveAI{% endblock %}
+
+{% block content %}
+
+<!-- Page Header -->
+<div class="dashboard-header mb-4">
+
+    <div>
+        <span class="dashboard-eyebrow">AGENT WORKSPACE / TICKET MANAGEMENT</span>
+
+        <h1 class="dashboard-title mt-2">
+            Team Tickets
+        </h1>
+
+        <p class="dashboard-subtitle mb-0">
+            Review and manage support requests assigned to your team.
+        </p>
+    </div>
+
+</div>
+
+
+<!-- Ticket Management Card -->
+<div class="ticket-list-card">
+
+    <div class="ticket-list-header">
+
+        <div>
+            <h3>Support Requests</h3>
+            <p>Review ticket information and take action.</p>
+        </div>
+
+        <span class="ticket-count">
+            <i class="bi bi-inbox me-1"></i>
+            {{ tickets|length }} Tickets
+        </span>
+
+    </div>
+
+
+    {% if tickets %}
+
+    <div class="table-responsive">
+
+        <table class="table ticket-table align-middle mb-0">
+
+            <thead>
+                <tr>
+                    <th>Ticket ID</th>
+                    <th>Ticket Details</th>
+                    <th>Category</th>
+                    <th>Priority</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for ticket in tickets %}
+
+                <tr>
+
+                    <td>
+                        <span class="ticket-id">
+                            #{{ ticket.id }}
+                        </span>
+                    </td>
+
+
+                    <td>
+                        <div class="ticket-title-cell">
+                            <strong>{{ ticket.title }}</strong>
+                            <small>Support Request</small>
+                        </div>
+                    </td>
+
+
+                    <td>
+                        <span class="ticket-category">
+                            {{ ticket.category or 'Unclassified' }}
+                        </span>
+                    </td>
+
+
+                    <td>
+
+                        {% if ticket.priority == "High" %}
+
+                            <span class="ticket-priority priority-high">
+                                <span></span>
+                                High
+                            </span>
+
+                        {% elif ticket.priority == "Medium" %}
+
+                            <span class="ticket-priority priority-medium">
+                                <span></span>
+                                Medium
+                            </span>
+
+                        {% elif ticket.priority == "Low" %}
+
+                            <span class="ticket-priority priority-low">
+                                <span></span>
+                                Low
+                            </span>
+
+                        {% else %}
+
+                            <span class="ticket-priority priority-unknown">
+                                Not Set
+                            </span>
+
+                        {% endif %}
+
+                    </td>
+
+
+                    <td>
+
+                        {% if ticket.status == "Open" %}
+
+                            <span class="ticket-status status-open">
+                                Open
+                            </span>
+
+                        {% elif ticket.status == "In Progress" %}
+
+                            <span class="ticket-status status-progress">
+                                In Progress
+                            </span>
+
+                        {% else %}
+
+                            <span class="ticket-status status-resolved">
+                                Resolved
+                            </span>
+
+                        {% endif %}
+
+                    </td>
+
+
+                    <td>
+                        <a href="{{ url_for('tickets.ticket_details', ticket_id=ticket.id) }}"
+                           class="ticket-view-btn">
+
+                            View Details
+                            <i class="bi bi-arrow-up-right"></i>
+
+                        </a>
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+
+    {% else %}
+
+    <!-- Empty State -->
+    <div class="ticket-empty-state">
+
+        <div class="ticket-empty-icon">
+            <i class="bi bi-inbox"></i>
+        </div>
+
+        <h3>No Tickets Available</h3>
+
+        <p>
+            There are currently no tickets assigned to your team
+            or waiting for assignment.
+        </p>
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

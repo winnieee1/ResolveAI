@@ -1,0 +1,165 @@
+```html
+{% extends "base.html" %}
+
+{% block title %}Register | ResolveAI{% endblock %}
+
+{% block auth_content %}
+
+<div class="login-page register-page">
+
+    <!-- Left Brand Panel -->
+    <div class="login-brand-panel">
+
+        <a href="{{ url_for('home') }}" class="login-brand">
+            <div class="login-brand-icon">
+                <i class="bi bi-headset"></i>
+            </div>
+
+            <span>Resolve<span>AI</span></span>
+        </a>
+
+        <div class="login-brand-content">
+
+            <span class="login-eyebrow">
+                JOIN RESOLVEAI
+            </span>
+
+            <h1>Better Support Starts Here.</h1>
+
+            <p>
+                Create your account to submit IT support requests,
+                track ticket progress, and stay updated on resolutions.
+            </p>
+
+        </div>
+
+        <div class="login-brand-footer">
+            AI-POWERED TICKET MANAGEMENT
+        </div>
+
+    </div>
+
+
+    <!-- Right Register Panel -->
+    <div class="login-form-panel">
+
+        <div class="login-form-wrapper register-form-wrapper">
+
+            <span class="login-form-eyebrow">
+                GET STARTED
+            </span>
+
+            <h2>Create your account</h2>
+
+            <p class="login-description">
+                Enter your details to join ResolveAI.
+            </p>
+
+
+            <form method="POST">
+
+                <!-- Username -->
+                <div class="login-form-group">
+
+                    <label for="username">Username</label>
+
+                    <div class="login-input-wrapper">
+                        <i class="bi bi-person"></i>
+
+                        <input
+                            type="text"
+                            id="username"
+                            name="username"
+                            placeholder="Enter username"
+                            minlength="3"
+                            maxlength="80"
+                            autocomplete="username"
+                            required>
+                    </div>
+
+                </div>
+
+
+                <!-- Email -->
+                <div class="login-form-group">
+
+                    <label for="email">Email Address</label>
+
+                    <div class="login-input-wrapper">
+                        <i class="bi bi-envelope"></i>
+
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            placeholder="Enter email address"
+                            autocomplete="email"
+                            required>
+                    </div>
+
+                </div>
+
+
+                <!-- Password -->
+                <div class="login-form-group">
+
+                    <label for="password">Password</label>
+
+                    <div class="login-input-wrapper">
+                        <i class="bi bi-lock"></i>
+
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            placeholder="At least 8 characters"
+                            minlength="8"
+                            autocomplete="new-password"
+                            required>
+                    </div>
+
+                </div>
+
+
+                <!-- Confirm Password -->
+                <div class="login-form-group">
+
+                    <label for="confirm_password">
+                        Confirm Password
+                    </label>
+
+                    <div class="login-input-wrapper">
+                        <i class="bi bi-shield-lock"></i>
+
+                        <input
+                            type="password"
+                            id="confirm_password"
+                            name="confirm_password"
+                            placeholder="Re-enter your password"
+                            autocomplete="new-password"
+                            required>
+                    </div>
+
+                </div>
+
+
+                <button type="submit" class="login-submit-btn">
+                    Create Account
+                    <i class="bi bi-arrow-right"></i>
+                </button>
+
+            </form>
+
+
+            <div class="login-register">
+                Already have an account?
+                <a href="{{ url_for('auth.login') }}">Sign In</a>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
