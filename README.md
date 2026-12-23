@@ -108,18 +108,35 @@ Automatically assigns tickets to the appropriate support team based on the predi
 
 ## Screenshots
 
-Screenshots of the system interface will be added here.
+### Login Page
+The login interface for user authentication.
 
-Suggested screenshots:
+![Login Page](screenshots/login.png)
 
-| Screenshot | Description |
-|---|---|
-| Login Page | User authentication interface |
-| User Dashboard | User ticket statistics |
-| Agent Dashboard | Agent team ticket overview |
-| Submit Ticket | Ticket submission form |
-| AI Recommendations | Similar resolved ticket recommendations |
-| Ticket Details | Ticket information and status management |
+### User Dashboard
+Displays ticket statistics and provides quick access to ticket management.
+
+![User Dashboard](screenshots/user-dashboard.png)
+
+### Agent Dashboard
+Allows support agents to monitor team tickets and track ticket resolution progress.
+
+![Agent Dashboard](screenshots/agent-dashboard.png)
+
+### Submit Ticket
+Users can submit IT support requests through the ticket submission form.
+
+![Submit Ticket](screenshots/submit-ticket.png)
+
+### AI Recommendations
+Displays similar resolved tickets using TF-IDF and Cosine Similarity.
+
+![AI Recommendations](screenshots/ai-recommendations.png)
+
+### Ticket Details
+Allows agents to review ticket information and update ticket status.
+
+![Ticket Details](screenshots/ticket-details.png)
 
 ## Project Structure
 
@@ -251,22 +268,3 @@ For detailed testing information, refer to [`docs/QA_TEST_REPORT.md`](docs/QA_TE
 
 Developed as a personal portfolio project to demonstrate skills in web development, machine learning integration, database management, and software testing.
 
-## Screenshots
-
-### Login Page
-![Login Page](screenshots/login.webp)
-
-### User Dashboard
-![User Dashboard](screenshots/user-dashboard.webp)
-
-### Agent Dashboard
-![Agent Dashboard](screenshots/agent-dashboard.webp)
-
-### Submit Ticket
-![Submit Ticket](screenshots/submit-ticket.webp)
-
-### AI Recommendations
-![AI Recommendations](screenshots/ai-recommendations.webp)
-
-### Ticket Details
-![Ticket Details](screenshots/ticket-details.webp)
