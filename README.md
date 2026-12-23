@@ -250,3 +250,23 @@ For detailed testing information, refer to [`docs/QA_TEST_REPORT.md`](docs/QA_TE
 ## Author
 
 Developed as a personal portfolio project to demonstrate skills in web development, machine learning integration, database management, and software testing.
+
+## Screenshots
+
+### Login Page
+![Login Page](screenshots/login.webp)
+
+### User Dashboard
+![User Dashboard](screenshots/user-dashboard.webp)
+
+### Agent Dashboard
+![Agent Dashboard](screenshots/agent-dashboard.webp)
+
+### Submit Ticket
+![Submit Ticket](screenshots/submit-ticket.webp)
+
+### AI Recommendations
+![AI Recommendations](screenshots/ai-recommendations.webp)
+
+### Ticket Details
+![Ticket Details](screenshots/ticket-details.webp)
